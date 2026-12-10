@@ -9,6 +9,8 @@
 # the `language` matrix defined below to confirm you have the correct set of
 # supported CodeQL languages.
 #
+## Adding a note just to have an update to sign...
+##
 name: "CodeQL Advanced"
 
 on:
