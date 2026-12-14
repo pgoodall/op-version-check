@@ -34,7 +34,7 @@ jobs:
             - name: Build
               # The actions-rs/cargo action was archived, so I need to find another one...
               shell: bash
-              run: cargo build --verbose --target ${{ matrix.target }}
+              run: cargo build --verbose --release --target ${{ matrix.target }}
 
             - name: Build archive
               shell: bash
