@@ -29,7 +29,7 @@ jobs:
 
             - name: Get the release version from the tag
               shell: bash
-              run: echo "VERSION=${GITHUB_REG#refs/tags/}" >> $GITHUB_ENV
+              run: echo "VERSION=${GITHUB_REF#refs/tags/}" >> $GITHUB_ENV
 
             - name: Build
               # The actions-rs/cargo action was archived, so I need to find another one...
