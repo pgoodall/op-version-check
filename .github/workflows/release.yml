@@ -8,12 +8,9 @@ on:
 
 jobs:
     # I don't need all this for Mac OS or Windows, but this is just an experiment
-    build-and-upload:
+    build:
         name: Build and upload
         runs-on: ${{matrix.os}}
-
-        permissions:
-            contents: write
 
         strategy:
             matrix:
@@ -49,8 +46,16 @@ jobs:
                 mv "target/${{ matrix.target }}/release/$binary_name" "$dirname"
                 tar -czf "$dirname.tar.gz" "$dirname"
                 echo "ASSET=$dirname.tar.gz" >> $GITHUB_ENV
+    publish:
+        needs: build
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write
+        
+        steps:
             - name: Upload the binaries
               uses: softprops/action-gh-release@v3
               with:
                 files: |
                   ${{ env.ASSET }}
+                  
