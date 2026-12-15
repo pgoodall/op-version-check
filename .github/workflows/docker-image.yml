@@ -18,6 +18,11 @@ jobs:
 
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+      attestations: write
+
     steps:
       - name: Extract Docker image metadata
         id: meta
